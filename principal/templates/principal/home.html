@@ -1,0 +1,10 @@
+{% extends 'principal/base.html' %}
+{% block contenido %}
+<h1>Bienvenido al sistema</h1>
+<p>Esta es la página principal. Cualquier persona puede verla.</p>
+{% if user.is_authenticated %}
+    <p>Ya iniciaste sesión. Podés entrar al <a href="{% url 'panel' %}">Panel</a>.</p>
+{% else %}
+    <p>Para acceder a las demás secciones necesitás <a href="{% url 'login' %}">iniciar sesión</a>.</p>
+{% endif %}
+{% endblock %}
